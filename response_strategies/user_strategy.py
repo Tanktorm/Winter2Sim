@@ -1,12 +1,12 @@
 """Strategy functions that contestants may modify.
 
 Each function is called by the simulation at a specific decision point. The
-logic lives in ``r4_strategy.py`` (version 4): a general strategy with no port names, route
+logic lives in ``r3_strategy.py``: a general strategy with no port names, route
 ids or dates, so it adapts to any network.  Any internal error makes a function
 return ``None``, which hands that decision to ``DefaultStrategy``.
 """
 
-from . import r4_strategy as r3_strategy
+from . import r3_strategy
 
 
 class UserStrategy:

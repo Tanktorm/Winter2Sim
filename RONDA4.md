@@ -1,14 +1,15 @@
 # Versión 4 de la estrategia (después de la competencia)
 
-Archivo: `response_strategies/r4_strategy.py`. `user_strategy.py` ahora lo usa.
-Para volver a la versión 3, cambia en `user_strategy.py` la línea
-`from . import r4_strategy as r3_strategy` por `from . import r3_strategy`.
+Archivo: `response_strategies/r4_strategy.py` (experimento).
+**`user_strategy.py` sigue usando la versión 3**, porque con más semillas la v4 no resultó
+mejor (ver abajo). Para probar la v4, cambia en `user_strategy.py` la línea
+`from . import r3_strategy` por `from . import r4_strategy as r3_strategy`.
 
 ## Qué se tomó de los equipos ganadores
 
 | Idea (de qué equipo) | Qué se hizo | Resultado |
 |---|---|---|
-| Saltar o rodear un puerto cerrado, "turn back before a closed section" (1.er lugar) | Nueva maniobra `skip` | Se queda, con una regla de seguridad |
+| Saltar o rodear un puerto cerrado, "turn back before a closed section" (1.er lugar) | Nueva maniobra `skip`, con una regla de seguridad | Probada: no mejora con más semillas |
 | Replanificar la carga a bordo con poca ganancia (≥ 0.25 días, 2.º lugar) | Umbral de 1.0 a 0.5 días | Descartado: h3 +11.85 puntos |
 | Rediseñar toda la red al inicio (1.er lugar) | No se hizo | Nuestro ritmo en periodos tranquilos ya es ~7 % mejor que la línea base, como el suyo |
 
@@ -58,11 +59,28 @@ simulador**: cambios mínimos en el orden de los cálculos alteran el resultado.
 la v4 **no es claramente mejor** que la v3. Para afirmarlo hacen falta más semillas
 (2027 y 2028) en todos los escenarios.
 
+## Más semillas (2027 y 2028)
+
+| Escenario y semilla | v3 | v4 | Diferencia | ¿Recortó? |
+|---|---|---|---|---|
+| r2 s2027 | −32.88 | −31.58 | +1.30 | Sí (S7, S9) |
+| r2 s2028 | −34.40 | −33.43 | +0.96 | Sí (S7, S9) |
+| a2 s2027 | −35.16 | −34.79 | +0.36 | No |
+| a6 s2027 | −24.93 | −24.93 | 0.00 | No (idéntico a v3) |
+
+En r2, que es donde sí recorta, la ganancia de la semilla 2026 (−2.03) **no se repite**: las
+tres semillas dan en promedio +0.08. **Conclusión: la v4 no mejora a la v3.** Recortar la
+sección cerrada no compensa el retraso de la carga que la usa, ni siquiera en cierres cortos.
+Por eso la estrategia activa sigue siendo la v3.
+
 ## Cómo probarla en tu PC
+
+Primero cambia la línea de `user_strategy.py` indicada arriba para usar la v4, y luego:
 
 ```powershell
 .\.venv\Scripts\python.exe r3_bench.py run r2 r3 --label v4
 .\.venv\Scripts\python.exe r3_bench.py run r2 r3 --label v4_sin_skip --set skip=0
 ```
 
-Con `--set skip=0` la v4 se comporta como la v3.
+Con `--set skip=0` la v4 se comporta como la v3. Al terminar, vuelve a poner
+`from . import r3_strategy`.
